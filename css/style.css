@@ -745,19 +745,3 @@ figure:hover figcaption {
 /* Fonte: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion */
 
 
-/* Ajusta o vídeo para aparecer inteiro no celular  quase chorei depois de colocar no github e ter ficado tudo errado*/
-@media (max-width: 768px) {
-
-    .inicio {
-        height: auto;
-        background-color: #263D50;
-    }
-
-    .inicio video {
-        width: 100%;
-        height: auto;
-        object-fit: contain;
-        animation: none;
-    }
-
-}
