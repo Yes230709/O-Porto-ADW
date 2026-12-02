@@ -364,7 +364,12 @@ figure:hover figcaption {
 
 
 /* Ajustes para telas menores, como celulares */
-@media (max-width: 768px) {
+@media (max-width: 768px) 
+@media (max-width:767px)  
+@media ((max-width:1023px)
+@media (min-width:1024px)
+        
+{
 
     /* Coloca a imagem e o texto um embaixo do outro */
     .conteudo-secao,
