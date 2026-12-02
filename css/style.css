@@ -373,7 +373,7 @@ figure:hover figcaption {
 
     /* A imagem ocupa o espaço todo */
     .imagem-secao {
-        max-width: 100%;
+        max-width: 50%;
     }
 
     /* O texto ocupa o espaço todo */
