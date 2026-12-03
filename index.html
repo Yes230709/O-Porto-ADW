@@ -4,617 +4,798 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
-    <!-- meninas isso aparece na barra do site viu pra vcs nao esquecer quando ler o codigo-->
+    <meta name="theme-color" content="#1B2D3D">
     <title>O Porto do Rio de Janeiro</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
+    <!-- Barra fixa de progresso de leitura vinculada à rolagem -->
+    <div id="progresso-leitura" class="progresso-leitura" aria-hidden="true"></div>
 
-    <!-- Vídeo que aparece na abertura do site,Utilizei esses atributos que tao dentro do <video> para fazer o vídeo da abertura do meu site começar automaticamente, ficar sem áudio e repetir continuamente, sem precisar que a pessoa aperte o botão de reproduzir. -->
-    <!--amei editar no canva a minha abertura do porto vou fazer mais design assim, marcia vi essa ideia no tiktok te mostro na sala o video que eu salvei-->
-   
-        <div> <video autoplay muted loop playsinline>
-                <source src="imagens/porto início.mp4" type="video/mp4">
-            </video>
+    <!-- Cabeçalho fixo com navegação principal (desktop) e acionador da gaveta (mobile) -->
+    <div class="topo-site" id="topo">
+        <div class="topo-site__interno">
+            <a class="marca-emblema" href="#topo" aria-label="Voltar ao início">
+                <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true">
+                    <circle cx="16" cy="8.5" r="3" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M16 11.5V25M11 15H21M7 20C7 24.4 11 27 16 27C21 27 25 24.4 25 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M5.5 21.5L7 19.5L9 21M26.5 21.5L25 19.5L23 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </a>
+
+            <nav class="barra-navegacao" aria-label="Navegação principal">
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#chegada">A Chegada</a></li>
+                    <li><a href="#comercio">O Comércio</a></li>
+                    <li><a href="#valongo">O Valongo</a></li>
+                    <li><a href="#cotidiano">O Cotidiano</a></li>
+                </ul>
+            </nav>
+
+            <button
+                type="button"
+                class="drawer-open"
+                id="drawer-open"
+                aria-label="Abrir menu de navegação"
+                aria-expanded="false"
+                aria-controls="drawer">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+                    <path d="M4 7H20M4 12H20M4 17H14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+            </button>
         </div>
-  
-    <!-- Menu para acessar as partes do site navegação -->
-    <nav class="barra-navegacao">
-        <ul>
-            <li><a href="#inicio">Início</a></li>
-            <li><a href="#chegada">A Chegada</a></li>
-            <li><a href="#comercio">O Comércio</a></li>
-            <li><a href="#valongo">O Valongo</a></li>
-            <li><a href="#cotidiano">O Cotidiano</a></li>
-        </ul>
-    </nav>
+    </div>
 
-    <!-- Aqui fica o conteúdo principal e o percurso da linha do tempo -->
+    <!-- Gaveta de navegação mobile-first em top-layer nativo com swipe via scroll-snap -->
+    <dialog class="drawer" id="drawer" aria-label="Menu de navegação">
+        <div class="drawer-scroller">
+            <nav class="drawer-sheet" aria-label="Navegação móvel">
+                <div class="drawer-header">
+                    <span class="drawer-emblema" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+                            <circle cx="16" cy="8.5" r="3" stroke="currentColor" stroke-width="1.6" />
+                            <path d="M16 11.5V25M11 15H21M7 20C7 24.4 11 27 16 27C21 27 25 24.4 25 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                    <button
+                        type="button"
+                        class="drawer-close"
+                        id="drawer-close"
+                        aria-label="Fechar menu de navegação"
+                        autofocus>
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+                            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                        </svg>
+                    </button>
+                </div>
+
+                <ul class="drawer-links">
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#chegada">A Chegada</a></li>
+                    <li><a href="#comercio">O Comércio</a></li>
+                    <li><a href="#valongo">O Valongo</a></li>
+                    <li><a href="#cotidiano">O Cotidiano</a></li>
+                </ul>
+            </nav>
+        </div>
+    </dialog>
+
+    <!-- Palco cinematográfico de abertura preservando o enquadramento panorâmico do vídeo -->
+    <header class="inicio">
+        <h1 class="sr-only">O Porto do Rio de Janeiro</h1>
+
+        <div class="inicio__palco">
+            <div class="inicio__moldura">
+                <video
+                    id="video-abertura"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    width="1920"
+                    height="700"
+                    preload="auto">
+                    <source src="imagens/porto início.mp4" type="video/mp4">
+                </video>
+
+                <button
+                    type="button"
+                    class="video-toggle"
+                    id="video-toggle"
+                    aria-label="Pausar vídeo de abertura">
+                    <svg class="icon-pause" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+                        <rect x="6.5" y="5.5" width="3.5" height="13" rx="1" fill="currentColor" />
+                        <rect x="14" y="5.5" width="3.5" height="13" rx="1" fill="currentColor" />
+                    </svg>
+                    <svg class="icon-play" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+                        <path d="M7.5 5.5L18.5 12L7.5 18.5V5.5Z" fill="currentColor" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Percurso histórico principal com linha do tempo contínua -->
     <main class="percurso-historico">
 
         <!-- Primeira parte: apresentação do porto -->
-        <section id="inicio">
-            <h2>O Porto</h2>
-
-            <div class="conteudo-secao">
-                <div class="imagem-secao">
-                    <figure>
-                        <div class="card">
-                            <img src="imagens/porto.png"
-                                alt="Chegada dos africanos escravizados ao porto do Rio de Janeiro">
-                        </div>
-
-                        <figcaption>
-                            <!-- isso daqui <figcaption> é como legenda em baixo da imagem pra descrever ou fala o autor etc fontes do google professora marcia-->
-                            Chegada dos africanos escravizados à alfândega do porto do Rio de Janeiro, retratada por
-                            Johann Moritz Rugendas.
-                        </figcaption>
-                    </figure>
+        <section id="inicio" class="secao secao--abertura">
+            <div class="secao__container">
+                <div class="secao__cabecalho">
+                    <h2>O Porto</h2>
                 </div>
 
-                <div class="texto-secao">
-                    <p>
-                        Escolhemos começar pelo porto porque ele teve um papel
-                        importante na chegada de milhares de africanos que,
-                        durante o século XIX, eram trazidos à força pelo
-                        Oceano Atlântico para serem comercializados como
-                        escravizados.
-                    </p>
+                <div class="conteudo-secao">
+                    <div class="imagem-secao">
+                        <figure class="prancha">
+                            <div class="card">
+                                <img
+                                    src="imagens/porto.png"
+                                    alt="Chegada dos africanos escravizados ao porto do Rio de Janeiro"
+                                    width="500"
+                                    height="384"
+                                    fetchpriority="high"
+                                    decoding="async">
+                            </div>
 
-                    <p>
-                        Depois de longas jornadas, essas pessoas chegavam
-                        à cidade e passavam por diferentes procedimentos
-                        antes de serem encaminhadas aos locais de venda.
-                    </p>
+                            <figcaption>
+                                Chegada dos africanos escravizados à alfândega do porto do Rio de Janeiro, retratada por
+                                Johann Moritz Rugendas.
+                            </figcaption>
+                        </figure>
+                    </div>
 
-                    <p>
-                        Consideramos importante explicar esse processo,
-                        pois o porto fazia parte de uma sequência que envolvia
-                        o desembarque, o registro na alfândega, a
-                        comercialização e a preparação dos africanos
-                        para serem vendidos.
-                    </p>
+                    <div class="texto-secao">
+                        <p>
+                            Escolhemos começar pelo porto porque ele teve um papel
+                            importante na chegada de milhares de africanos que,
+                            durante o século XIX, eram trazidos à força pelo
+                            Oceano Atlântico para serem comercializados como
+                            escravizados.
+                        </p>
+
+                        <p>
+                            Depois de longas jornadas, essas pessoas chegavam
+                            à cidade e passavam por diferentes procedimentos
+                            antes de serem encaminhadas aos locais de venda.
+                        </p>
+
+                        <p>
+                            Consideramos importante explicar esse processo,
+                            pois o porto fazia parte de uma sequência que envolvia
+                            o desembarque, o registro na alfândega, a
+                            comercialização e a preparação dos africanos
+                            para serem vendidos.
+                        </p>
+                    </div>
                 </div>
             </div>
         </section>
 
-
-
         <!-- Segunda parte: como acontecia a chegada dos africanos -->
-        <section id="chegada">
-            <h2>A Chegada ao Rio de Janeiro</h2>
-
-            <div class="conteudo-secao inverter">
-                <div class="imagem-secao">
-                    <figure>
-                        <div class="card">
-                            <img src="imagens/chegada.png" alt="Desembarque de africanos escravizados">
-                        </div>
-
-                        <figcaption>
-                            Representação da chegada dos africanos ao porto.
-                        </figcaption>
-                    </figure>
+        <section id="chegada" class="secao secao--pedra">
+            <div class="secao__container">
+                <div class="secao__cabecalho">
+                    <h2>A Chegada ao Rio de Janeiro</h2>
                 </div>
 
-                <div class="texto-secao">
-                    <p>
-                        Decidimos destacar a chegada ao Rio de Janeiro
-                        porque ela ajuda a compreender a distância e o
-                        sofrimento enfrentados pelos africanos. Depois de
-                        jornadas de 1.500 quilômetros ou mais, eles chegavam
-                        finalmente à cidade.
-                    </p>
+                <div class="conteudo-secao inverter">
+                    <div class="imagem-secao imagem-secao--sticky">
+                        <figure class="prancha">
+                            <div class="card">
+                                <img
+                                    src="imagens/chegada.png"
+                                    alt="Desembarque de africanos escravizados"
+                                    width="500"
+                                    height="362"
+                                    loading="lazy"
+                                    decoding="async">
+                            </div>
 
-                    <p>
-                        Após ancorarem os navios, as tripulações recebiam
-                        autorização para transferir os africanos para
-                        embarcações menores, chamadas barcaças a remo.
-                        Elas os transportavam até a alfândega, localizada
-                        no distrito comercial.
-                    </p>
+                            <figcaption>
+                                Representação da chegada dos africanos ao porto.
+                            </figcaption>
+                        </figure>
+                    </div>
 
-                    <p>
-                        Na alfândega, as autoridades realizavam registros,
-                        contando os africanos por sexo e anotando a
-                        quantidade de crianças de até três anos que
-                        acompanhavam suas mães.
-                    </p>
+                    <div class="texto-secao">
+                        <p>
+                            Decidimos destacar a chegada ao Rio de Janeiro
+                            porque ela ajuda a compreender a distância e o
+                            sofrimento enfrentados pelos africanos. Depois de
+                            jornadas de 1.500 quilômetros ou mais, eles chegavam
+                            finalmente à cidade.
+                        </p>
 
-                    <p>
-                        Depois que os importadores pagavam os impostos
-                        referentes aos escravizados com mais de três anos,
-                        os africanos eram encaminhados em grupos para
-                        o local de leilão.
-                    </p>
+                        <p>
+                            Após ancorarem os navios, as tripulações recebiam
+                            autorização para transferir os africanos para
+                            embarcações menores, chamadas barcaças a remo.
+                            Elas os transportavam até a alfândega, localizada
+                            no distrito comercial.
+                        </p>
 
-                    <p>
-                        Aqueles que não eram vendidos imediatamente
-                        eram levados para casas, onde recebiam cuidados
-                        para recuperar a saúde e serem preparados
-                        para a venda. Escolhemos apresentar essas etapas
-                        para mostrar como essas pessoas eram tratadas
-                        como mercadorias.
-                    </p>
+                        <p>
+                            Na alfândega, as autoridades realizavam registros,
+                            contando os africanos por sexo e anotando a
+                            quantidade de crianças de até três anos que
+                            acompanhavam suas mães.
+                        </p>
+
+                        <p>
+                            Depois que os importadores pagavam os impostos
+                            referentes aos escravizados com mais de três anos,
+                            os africanos eram encaminhados em grupos para
+                            o local de leilão.
+                        </p>
+
+                        <p>
+                            Aqueles que não eram vendidos imediatamente
+                            eram levados para casas, onde recebiam cuidados
+                            para recuperar a saúde e serem preparados
+                            para a venda. Escolhemos apresentar essas etapas
+                            para mostrar como essas pessoas eram tratadas
+                            como mercadorias.
+                        </p>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- Terceira parte: como funcionava o comércio -->
-        <section id="comercio">
-            <h2>O Comércio de Pessoas Escravizadas</h2>
-
-            <div class="conteudo-secao">
-                <div class="imagem-secao">
-                    <figure>
-                        <div class="card">
-                            <img src="imagens/comercio.png" alt="Representação do comércio de africanos escravizados">
-                        </div>
-
-                        <figcaption>
-                            Representação do comércio de pessoas escravizadas.
-                        </figcaption>
-                    </figure>
+        <section id="comercio" class="secao secao--galeria">
+            <div class="secao__container">
+                <div class="secao__cabecalho">
+                    <h2>O Comércio de Pessoas Escravizadas</h2>
                 </div>
 
-                <div class="texto-secao">
-                    <p>
-                        Consideramos importante explicar como funcionava
-                        a comercialização dos africanos escravizados,
-                        pois existiam diferentes maneiras de organizar
-                        essas vendas.
-                    </p>
+                <div class="conteudo-secao">
+                    <div class="imagem-secao imagem-secao--sticky">
+                        <figure class="prancha">
+                            <div class="card card--escura">
+                                <img
+                                    src="imagens/comercio.png"
+                                    alt="Representação do comércio de africanos escravizados"
+                                    width="500"
+                                    height="399"
+                                    loading="lazy"
+                                    decoding="async">
+                            </div>
 
-                    <p>
-                        Alguns comerciantes reuniam grupos de africanos
-                        e os conduziam pelas ruas, anunciando-os de porta
-                        em porta. Outros os levavam para praças populares
-                        e mercados, onde eram apresentados ao lado de
-                        animais, frutas e verduras.
-                    </p>
+                            <figcaption>
+                                Representação do comércio de pessoas escravizadas.
+                            </figcaption>
+                        </figure>
+                    </div>
 
-                    <p>
-                        Também existiam grandes casas comerciais e
-                        negociantes que exibiam os africanos em lojas
-                        e armazéns próprios ou alugados.
-                    </p>
+                    <div class="texto-secao">
+                        <p>
+                            Consideramos importante explicar como funcionava
+                            a comercialização dos africanos escravizados,
+                            pois existiam diferentes maneiras de organizar
+                            essas vendas.
+                        </p>
 
-                    <p>
-                        Quando estavam prontos para a venda, os
-                        comerciantes publicavam anúncios nos jornais,
-                        informando que um novo carregamento estava
-                        disponível para inspeção dos compradores.
-                    </p>
+                        <p>
+                            Alguns comerciantes reuniam grupos de africanos
+                            e os conduziam pelas ruas, anunciando-os de porta
+                            em porta. Outros os levavam para praças populares
+                            e mercados, onde eram apresentados ao lado de
+                            animais, frutas e verduras.
+                        </p>
 
-                    <p>
-                        Dessa maneira, os interessados podiam visitar
-                        os estabelecimentos e escolher as pessoas
-                        que desejavam comprar. Destacamos essas práticas
-                        para mostrar como o comércio de pessoas
-                        escravizadas era organizado naquela época.
-                    </p>
+                        <p>
+                            Também existiam grandes casas comerciais e
+                            negociantes que exibiam os africanos em lojas
+                            e armazéns próprios ou alugados.
+                        </p>
+
+                        <p>
+                            Quando estavam prontos para a venda, os
+                            comerciantes publicavam anúncios nos jornais,
+                            informando que um novo carregamento estava
+                            disponível para inspeção dos compradores.
+                        </p>
+
+                        <p>
+                            Dessa maneira, os interessados podiam visitar
+                            os estabelecimentos e escolher as pessoas
+                            que desejavam comprar. Destacamos essas práticas
+                            para mostrar como o comércio de pessoas
+                            escravizadas era organizado naquela época.
+                        </p>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- Quarta parte: falar sobre o Valongo -->
-        <section id="valongo">
-            <h2>O Valongo</h2>
-
-            <div class="conteudo-secao inverter">
-                <div class="imagem-secao">
-                    <figure>
-                        <div class="card">
-                            <img src="imagens/valongo.png" alt="Representação da região do Valongo">
-                        </div>
-
-                        <figcaption>
-                            Representação da região do Valongo no século XIX.
-                        </figcaption>
-                    </figure>
+        <section id="valongo" class="secao secao--noturna">
+            <div class="secao__container">
+                <div class="secao__cabecalho">
+                    <h2>O Valongo</h2>
                 </div>
 
-                <div class="texto-secao">
-                    <p>
-                        Escolhemos destacar o Valongo porque essa região
-                        foi um dos principais espaços ligados ao comércio
-                        de pessoas escravizadas. Era o nome de uma rua
-                        onde existiam casas utilizadas como depósitos
-                        de africanos que aguardavam a venda para
-                        comerciantes ou particulares.
-                    </p>
+                <div class="conteudo-secao inverter">
+                    <div class="imagem-secao">
+                        <figure class="prancha">
+                            <div class="card card--museu">
+                                <img
+                                    src="imagens/valongo.png"
+                                    alt="Representação da região do Valongo"
+                                    width="500"
+                                    height="401"
+                                    loading="lazy"
+                                    decoding="async">
+                            </div>
 
-                    <p>
-                        Em 1817, havia pelo menos vinte grandes
-                        estabelecimentos no local. Cerca de nove anos
-                        depois, esse número chegou a cinquenta salas,
-                        onde aproximadamente duas mil pessoas
-                        escravizadas ficavam em exposição.
-                    </p>
+                            <figcaption>
+                                Representação da região do Valongo no século XIX.
+                            </figcaption>
+                        </figure>
+                    </div>
 
-                    <p>
-                        O Valongo também recebia comerciantes,
-                        vendedores, compradores e muitos viajantes
-                        estrangeiros que visitavam o Rio de Janeiro.
-                        Consideramos importante mostrar essa movimentação
-                        para explicar a dimensão que o comércio alcançou
-                        na região.
-                    </p>
+                    <div class="texto-secao">
+                        <p>
+                            Escolhemos destacar o Valongo porque essa região
+                            foi um dos principais espaços ligados ao comércio
+                            de pessoas escravizadas. Era o nome de uma rua
+                            onde existiam casas utilizadas como depósitos
+                            de africanos que aguardavam a venda para
+                            comerciantes ou particulares.
+                        </p>
+
+                        <p>
+                            Em 1817, havia pelo menos vinte grandes
+                            estabelecimentos no local. Cerca de nove anos
+                            depois, esse número chegou a cinquenta salas,
+                            onde aproximadamente duas mil pessoas
+                            escravizadas ficavam em exposição.
+                        </p>
+
+                        <p>
+                            O Valongo também recebia comerciantes,
+                            vendedores, compradores e muitos viajantes
+                            estrangeiros que visitavam o Rio de Janeiro.
+                            Consideramos importante mostrar essa movimentação
+                            para explicar a dimensão que o comércio alcançou
+                            na região.
+                        </p>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- Quinta parte: mostrar como era o cotidiano dos africanos -->
-        <section id="cotidiano">
-            <h2>O Cotidiano</h2>
-
-            <div class="conteudo-secao">
-                <div class="imagem-secao">
-                    <figure>
-                        <div class="card">
-                            <img src="imagens/cotidiano.png" alt="Memorial dos Pretos Novos no Rio de Janeiro">
-                        </div>
-
-                        <figcaption>
-                            Memorial dos Pretos Novos, lugar de memória histórica.
-                        </figcaption>
-                    </figure>
+        <section id="cotidiano" class="secao secao--longa">
+            <div class="secao__container">
+                <div class="secao__cabecalho">
+                    <h2>O Cotidiano</h2>
                 </div>
 
-                <div class="texto-secao">
-                    <h3>A chegada e as condições dos africanos</h3>
+                <div class="conteudo-secao">
+                    <div class="imagem-secao imagem-secao--sticky">
+                        <figure class="prancha">
+                            <div class="card">
+                                <img
+                                    src="imagens/cotidiano.png"
+                                    alt="Memorial dos Pretos Novos no Rio de Janeiro"
+                                    width="500"
+                                    height="374"
+                                    loading="lazy"
+                                    decoding="async">
+                            </div>
 
-                    <p>
-                        Escolhemos abordar as condições enfrentadas pelos
-                        africanos porque é importante mostrar o sofrimento
-                        que existia além do comércio. Eles eram trazidos em
-                        navios conhecidos como tumbeiros, enfrentando
-                        condições extremamente desumanas durante a travessia
-                        do Oceano Atlântico. Muitos chegavam ao Rio de Janeiro
-                        com magreza extrema e utilizando poucas vestimentas.
-                    </p>
+                            <figcaption>
+                                Memorial dos Pretos Novos, lugar de memória histórica.
+                            </figcaption>
+                        </figure>
+                    </div>
 
-                    <p>
-                        Os sobreviventes desembarcavam no Cais do Valongo.
-                        Aqueles que chegavam debilitados ou doentes eram
-                        encaminhados ao Lazareto da Gamboa, onde passavam
-                        por um período de quarentena e recebiam cuidados
-                        antes de serem comercializados.
-                    </p>
+                    <div class="texto-secao texto-secao--capitulos">
+                        <div class="subcapitulo">
+                            <h3>A chegada e as condições dos africanos</h3>
 
-                    <h3>O Cemitério dos Pretos Novos</h3>
+                            <p>
+                                Escolhemos abordar as condições enfrentadas pelos
+                                africanos porque é importante mostrar o sofrimento
+                                que existia além do comércio. Eles eram trazidos em
+                                navios conhecidos como tumbeiros, enfrentando
+                                condições extremamente desumanas durante a travessia
+                                do Oceano Atlântico. Muitos chegavam ao Rio de Janeiro
+                                com magreza extrema e utilizando poucas vestimentas.
+                            </p>
 
-                    <p>
-                        Consideramos importante apresentar esse cemitério
-                        para lembrar daqueles que não resistiam às marcas
-                        da viagem e morriam logo após a chegada. Inicialmente,
-                        eram sepultados em um pequeno cemitério central.
-                        Posteriormente, os sepultamentos foram transferidos
-                        para a região do Valongo, próximo à enseada da
-                        Gamboa, dando origem ao Cemitério dos Pretos Novos.
-                    </p>
+                            <p>
+                                Os sobreviventes desembarcavam no Cais do Valongo.
+                                Aqueles que chegavam debilitados ou doentes eram
+                                encaminhados ao Lazareto da Gamboa, onde passavam
+                                por um período de quarentena e recebiam cuidados
+                                antes de serem comercializados.
+                            </p>
+                        </div>
 
-                    <h3>Os armazéns e a comercialização</h3>
+                        <div class="subcapitulo">
+                            <h3>O Cemitério dos Pretos Novos</h3>
 
-                    <p>
-                        Na Rua do Valongo, funcionavam os armazéns dos
-                        negociantes de pessoas escravizadas. Nesses
-                        estabelecimentos, os africanos pertenciam a
-                        diferentes proprietários e eram identificados
-                        por retalhos de pano ou sarja de cores específicas
-                        amarrados ao corpo.
-                    </p>
+                            <p>
+                                Consideramos importante apresentar esse cemitério
+                                para lembrar daqueles que não resistiam às marcas
+                                da viagem e morriam logo após a chegada. Inicialmente,
+                                eram sepultados em um pequeno cemitério central.
+                                Posteriormente, os sepultamentos foram transferidos
+                                para a região do Valongo, próximo à enseada da
+                                Gamboa, dando origem ao Cemitério dos Pretos Novos.
+                            </p>
+                        </div>
 
-                    <p>
-                        Relatos de viajantes da época, como o pintor
-                        Jean-Baptiste Debret, descreviam ambientes
-                        silenciosos, marcados pela desnutrição das pessoas
-                        escravizadas e pelo forte odor de óleo de rícino.
-                        Escolhemos destacar esses relatos porque eles
-                        ajudam a compreender o sofrimento, a tristeza e a
-                        desumanização enfrentados por aqueles que eram
-                        expostos para venda.
-                    </p>
+                        <div class="subcapitulo">
+                            <h3>Os armazéns e a comercialização</h3>
+
+                            <p>
+                                Na Rua do Valongo, funcionavam os armazéns dos
+                                negociantes de pessoas escravizadas. Nesses
+                                estabelecimentos, os africanos pertenciam a
+                                diferentes proprietários e eram identificados
+                                por retalhos de pano ou sarja de cores específicas
+                                amarrados ao corpo.
+                            </p>
+
+                            <p>
+                                Relatos de viajantes da época, como o pintor
+                                Jean-Baptiste Debret, descreviam ambientes
+                                silenciosos, marcados pela desnutrição das pessoas
+                                escravizadas e pelo forte odor de óleo de rícino.
+                                Escolhemos destacar esses relatos porque eles
+                                ajudam a compreender o sofrimento, a tristeza e a
+                                desumanização enfrentados por aqueles que eram
+                                expostos para venda.
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- Sexta parte: o que os viajantes falavam sobre o Valongo -->
-        <section id="viajantes">
-            <h2>O Olhar dos Viajantes</h2>
-
-            <div class="conteudo-secao">
-                <div class="imagem-secao">
-                    <figure>
-                        <div class="card">
-                            <img src="imagens/viajantes.png" alt="Representação artística do Valongo">
-                        </div>
-
-                        <figcaption>
-                            Representações da paisagem do Valongo feitas por artistas estrangeiros.
-                        </figcaption>
-                    </figure>
+        <section id="viajantes" class="secao secao--panoramica">
+            <div class="secao__container">
+                <div class="secao__cabecalho">
+                    <h2>O Olhar dos Viajantes</h2>
                 </div>
 
-                <div class="texto-secao">
-                    <p>
-                        Durante o século XIX, muitos viajantes estrangeiros
-                        visitavam o Valongo e registravam suas observações
-                        sobre o local. Escolhemos apresentar esses relatos
-                        para mostrar como a região era vista por pessoas
-                        de fora.
-                    </p>
+                <div class="conteudo-secao conteudo-secao--panoramico">
+                    <div class="imagem-secao imagem-secao--panoramica">
+                        <figure class="prancha">
+                            <div class="card">
+                                <img
+                                    src="imagens/viajantes.png"
+                                    alt="Representação artística do Valongo"
+                                    width="500"
+                                    height="321"
+                                    loading="lazy"
+                                    decoding="async">
+                            </div>
 
-                    <p>
-                        Alguns artistas, como Ebel e Ender, representavam
-                        o Valongo como uma pequena aldeia, com casas de
-                        telhas vermelhas entre dois morros e construções
-                        próximas à baía.
-                    </p>
+                            <figcaption>
+                                Representações da paisagem do Valongo feitas por artistas estrangeiros.
+                            </figcaption>
+                        </figure>
+                    </div>
 
-                    <p>
-                        Outros viajantes descreviam o lugar de maneira
-                        positiva, destacando suas construções e
-                        características de cidade costeira.
-                    </p>
+                    <div class="texto-secao texto-secao--colunas">
+                        <p>
+                            Durante o século XIX, muitos viajantes estrangeiros
+                            visitavam o Valongo e registravam suas observações
+                            sobre o local. Escolhemos apresentar esses relatos
+                            para mostrar como a região era vista por pessoas
+                            de fora.
+                        </p>
 
-                    <p>
-                        Porém, muitos visitantes também chamavam a
-                        atenção para a violência do comércio de pessoas
-                        escravizadas e para as condições enfrentadas
-                        por elas. Consideramos esse contraste importante
-                        para mostrar que o Valongo tinha diferentes
-                        aspectos que precisavam ser compreendidos.
-                    </p>
+                        <p>
+                            Alguns artistas, como Ebel e Ender, representavam
+                            o Valongo como uma pequena aldeia, com casas de
+                            telhas vermelhas entre dois morros e construções
+                            próximas à baía.
+                        </p>
 
-                    <p>
-                        O viajante C. Brand, por exemplo, relatou o calor
-                        intenso, o cheiro desagradável e as condições
-                        das salas onde os africanos permaneciam.
-                        Em sua visita, ele registrou uma temperatura
-                        de 33 graus.
-                    </p>
+                        <p>
+                            Outros viajantes descreviam o lugar de maneira
+                            positiva, destacando suas construções e
+                            características de cidade costeira.
+                        </p>
+
+                        <p>
+                            Porém, muitos visitantes também chamavam a
+                            atenção para a violência do comércio de pessoas
+                            escravizadas e para as condições enfrentadas
+                            por elas. Consideramos esse contraste importante
+                            para mostrar que o Valongo tinha diferentes
+                            aspectos que precisavam ser compreendidos.
+                        </p>
+
+                        <p>
+                            O viajante C. Brand, por exemplo, relatou o calor
+                            intenso, o cheiro desagradável e as condições
+                            das salas onde os africanos permaneciam.
+                            Em sua visita, ele registrou uma temperatura
+                            de 33 graus.
+                        </p>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- Sétima parte: explicar como eram as condições de vida -->
-        <section id="condicoes">
-            <h2>As Condições de Vida</h2>
-
-            <div class="conteudo-secao inverter">
-                <div class="imagem-secao">
-                    <figure>
-                        <div class="card">
-                            <img src="imagens/condicoes.png"
-                                alt="Representação das condições enfrentadas pelos africanos">
-                        </div>
-
-                        <figcaption>
-                            Representação das condições dos africanos escravizados.
-                        </figcaption>
-                    </figure>
+        <section id="condicoes" class="secao secao--placas">
+            <div class="secao__container">
+                <div class="secao__cabecalho">
+                    <h2>As Condições de Vida</h2>
                 </div>
 
-                <div class="texto-secao">
-                    <article>
-                        <h3>Alimentação</h3>
+                <div class="conteudo-secao conteudo-secao--placas">
+                    <div class="imagem-secao imagem-secao--sticky">
+                        <figure class="prancha">
+                            <div class="card">
+                                <img
+                                    src="imagens/condicoes.png"
+                                    alt="Representação das condições enfrentadas pelos africanos"
+                                    width="500"
+                                    height="304"
+                                    loading="lazy"
+                                    decoding="async">
+                            </div>
 
-                        <p>
-                            Escolhemos falar sobre a alimentação porque
-                            ela também fazia parte das condições enfrentadas
-                            pelos africanos. Para tornar a comida mais
-                            atraente, os cozinheiros preparavam pratos
-                            semelhantes aos que eles conheciam.
-                        </p>
+                            <figcaption>
+                                Representação das condições dos africanos escravizados.
+                            </figcaption>
+                        </figure>
+                    </div>
 
-                        <p>
-                            Entre os alimentos mais comuns estavam o pirão
-                            de farinha de mandioca e o angu de fubá,
-                            que também era encontrado em Angola.
-                        </p>
-                    </article>
+                    <div class="texto-secao grade-temas">
+                        <article class="placa-tema">
+                            <h3>Alimentação</h3>
 
-                    <article>
-                        <h3>Vestimentas</h3>
+                            <p>
+                                Escolhemos falar sobre a alimentação porque
+                                ela também fazia parte das condições enfrentadas
+                                pelos africanos. Para tornar a comida mais
+                                atraente, os cozinheiros preparavam pratos
+                                semelhantes aos que eles conheciam.
+                            </p>
 
-                        <p>
-                            As roupas oferecidas eram quase inexistentes.
-                            Homens e mulheres vestiam apenas um avental
-                            de tecido azul ou listrado.
-                        </p>
+                            <p>
+                                Entre os alimentos mais comuns estavam o pirão
+                                de farinha de mandioca e o angu de fubá,
+                                que também era encontrado em Angola.
+                            </p>
+                        </article>
 
-                        <p>
-                            Em algumas situações, as mulheres adultas
-                            recebiam um pano adicional para cobrir os seios.
-                            Muitos viajantes também observaram que os
-                            africanos eram expostos nus durante as
-                            inspeções dos compradores. Destacamos esse
-                            assunto para mostrar a falta de respeito
-                            à dignidade dessas pessoas.
-                        </p>
-                    </article>
+                        <article class="placa-tema">
+                            <h3>Vestimentas</h3>
 
-                    <article>
-                        <h3>Saúde e Vacinação</h3>
+                            <p>
+                                As roupas oferecidas eram quase inexistentes.
+                                Homens e mulheres vestiam apenas um avental
+                                de tecido azul ou listrado.
+                            </p>
 
-                        <p>
-                            Os comerciantes conheciam e, algumas vezes,
-                            utilizavam a vacinação contra a varíola.
-                            A vacina era gratuita e aumentava o valor
-                            comercial atribuído aos escravizados.
-                        </p>
+                            <p>
+                                Em algumas situações, as mulheres adultas
+                                recebiam um pano adicional para cobrir os seios.
+                                Muitos viajantes também observaram que os
+                                africanos eram expostos nus durante as
+                                inspeções dos compradores. Destacamos esse
+                                assunto para mostrar a falta de respeito
+                                à dignidade dessas pessoas.
+                            </p>
+                        </article>
 
-                        <p>
-                            Os comerciantes também tentavam evitar
-                            que os africanos cometessem suicídio,
-                            pois os compradores não queriam adquirir
-                            pessoas que apresentassem tendências suicidas.
-                            Apresentamos esse aspecto para mostrar como
-                            até os cuidados com a saúde estavam ligados
-                            aos interesses comerciais.
-                        </p>
-                    </article>
+                        <article class="placa-tema">
+                            <h3>Saúde e Vacinação</h3>
 
-                    <article>
-                        <h3>Música e Dança</h3>
+                            <p>
+                                Os comerciantes conheciam e, algumas vezes,
+                                utilizavam a vacinação contra a varíola.
+                                A vacina era gratuita e aumentava o valor
+                                comercial atribuído aos escravizados.
+                            </p>
 
-                        <p>
-                            Os comerciantes utilizavam o som de tambores
-                            e palmas enquanto os africanos dançavam.
-                            Essa prática também era utilizada para
-                            melhorar a aparência dos escravizados
-                            diante dos compradores.
-                        </p>
+                            <p>
+                                Os comerciantes também tentavam evitar
+                                que os africanos cometessem suicídio,
+                                pois os compradores não queriam adquirir
+                                pessoas que apresentassem tendências suicidas.
+                                Apresentamos esse aspecto para mostrar como
+                                até os cuidados com a saúde estavam ligados
+                                aos interesses comerciais.
+                            </p>
+                        </article>
 
-                        <p>
-                            Quando alguns se recusavam a participar,
-                            os feitores os obrigavam a dançar.
-                            Escolhemos incluir esse tema para mostrar
-                            como até a música e a dança eram utilizadas
-                            dentro do processo de comercialização.
-                        </p>
-                    </article>
+                        <article class="placa-tema">
+                            <h3>Música e Dança</h3>
+
+                            <p>
+                                Os comerciantes utilizavam o som de tambores
+                                e palmas enquanto os africanos dançavam.
+                                Essa prática também era utilizada para
+                                melhorar a aparência dos escravizados
+                                diante dos compradores.
+                            </p>
+
+                            <p>
+                                Quando alguns se recusavam a participar,
+                                os feitores os obrigavam a dançar.
+                                Escolhemos incluir esse tema para mostrar
+                                como até a música e a dança eram utilizadas
+                                dentro do processo de comercialização.
+                            </p>
+                        </article>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- Oitava parte: falar sobre a história do Cais do Valongo -->
-        <section id="contexto">
-            <h2>Contexto Histórico</h2>
-
-            <div class="conteudo-secao">
-                <div class="imagem-secao">
-                    <figure>
-                        <div class="card">
-                            <img src="imagens/contexto.png" alt="Vestígios arqueológicos do Cais do Valongo">
-                        </div>
-
-                        <figcaption>
-                            Vestígios arqueológicos do Cais do Valongo.
-                        </figcaption>
-                    </figure>
+        <section id="contexto" class="secao secao--cronologia">
+            <div class="secao__container">
+                <div class="secao__cabecalho">
+                    <h2>Contexto Histórico</h2>
                 </div>
 
-                <div class="texto-secao">
+                <div class="conteudo-secao conteudo-secao--cronologia">
+                    <div class="imagem-secao imagem-secao--panoramica">
+                        <figure class="prancha">
+                            <div class="card card--sepia">
+                                <img
+                                    src="imagens/contexto.png"
+                                    alt="Vestígios arqueológicos do Cais do Valongo"
+                                    width="500"
+                                    height="251"
+                                    loading="lazy"
+                                    decoding="async">
+                            </div>
 
-                    <h3>A construção do Cais do Valongo</h3>
+                            <figcaption>
+                                Vestígios arqueológicos do Cais do Valongo.
+                            </figcaption>
+                        </figure>
+                    </div>
 
-                    <p>
-                        Consideramos importante explicar a construção
-                        do cais para entender como ele se tornou um
-                        espaço central nesse período. O Cais do Valongo
-                        foi construído a partir de 1811 para centralizar
-                        o desembarque de africanos escravizados no Rio
-                        de Janeiro, retirando essa movimentação das
-                        ruas centrais da cidade.
-                    </p>
+                    <div class="texto-secao grade-cronologia">
+                        <div class="marco-historico">
+                            <h3>A construção do Cais do Valongo</h3>
 
-                    <p>
-                        Estima-se que entre 900 mil e um milhão de africanos
-                        tenham chegado à América do Sul por esse porto,
-                        tornando-o um dos principais locais de entrada
-                        de pessoas escravizadas no continente.
-                    </p>
+                            <p>
+                                Consideramos importante explicar a construção
+                                do cais para entender como ele se tornou um
+                                espaço central nesse período. O Cais do Valongo
+                                foi construído a partir de 1811 para centralizar
+                                o desembarque de africanos escravizados no Rio
+                                de Janeiro, retirando essa movimentação das
+                                ruas centrais da cidade.
+                            </p>
 
-                    <h3>Do Cais do Valongo ao Cais da Imperatriz</h3>
+                            <p>
+                                Estima-se que entre 900 mil e um milhão de africanos
+                                tenham chegado à América do Sul por esse porto,
+                                tornando-o um dos principais locais de entrada
+                                de pessoas escravizadas no continente.
+                            </p>
+                        </div>
 
-                    <p>
-                        Em 1831, o tráfico transatlântico de pessoas
-                        escravizadas foi proibido por uma lei brasileira,
-                        sob forte pressão da Inglaterra. Entretanto,
-                        essa proibição foi amplamente desrespeitada
-                        na prática. Destacamos esse acontecimento para
-                        mostrar a diferença entre a proibição por lei
-                        e o que realmente acontecia.
-                    </p>
+                        <div class="marco-historico">
+                            <h3>Do Cais do Valongo ao Cais da Imperatriz</h3>
 
-                    <p>
-                        Em 1843, o espaço foi remodelado para receber
-                        a princesa Teresa Cristina e passou a ser chamado
-                        de Cais da Imperatriz.
-                    </p>
+                            <p>
+                                Em 1831, o tráfico transatlântico de pessoas
+                                escravizadas foi proibido por uma lei brasileira,
+                                sob forte pressão da Inglaterra. Entretanto,
+                                essa proibição foi amplamente desrespeitada
+                                na prática. Destacamos esse acontecimento para
+                                mostrar a diferença entre a proibição por lei
+                                e o que realmente acontecia.
+                            </p>
 
-                    <p>
-                        No início do século XX, durante as reformas
-                        de modernização urbana do Rio de Janeiro,
-                        o local foi aterrado.
-                    </p>
+                            <p>
+                                Em 1843, o espaço foi remodelado para receber
+                                a princesa Teresa Cristina e passou a ser chamado
+                                de Cais da Imperatriz.
+                            </p>
 
-                    <h3>A redescoberta do Cais do Valongo</h3>
+                            <p>
+                                No início do século XX, durante as reformas
+                                de modernização urbana do Rio de Janeiro,
+                                o local foi aterrado.
+                            </p>
+                        </div>
 
-                    <p>
-                        O sítio arqueológico foi redescoberto em 2011,
-                        durante as obras de revitalização do projeto
-                        Porto Maravilha. Escolhemos destacar essa
-                        redescoberta porque ela permitiu recuperar
-                        parte de uma história que estava escondida.
-                    </p>
+                        <div class="marco-historico">
+                            <h3>A redescoberta do Cais do Valongo</h3>
 
-                    <p>
-                        Em 2017, o Cais do Valongo foi reconhecido
-                        como Patrimônio Mundial pela UNESCO e passou
-                        a ser considerado um importante lugar de
-                        memória e consciência histórica.
-                    </p>
+                            <p>
+                                O sítio arqueológico foi redescoberto em 2011,
+                                durante as obras de revitalização do projeto
+                                Porto Maravilha. Escolhemos destacar essa
+                                redescoberta porque ela permitiu recuperar
+                                parte de uma história que estava escondida.
+                            </p>
 
-                    <p>
-                        Atualmente, integra o Circuito da Herança Africana
-                        e preserva vestígios materiais que ajudam a
-                        compreender a história, a cultura, a memória
-                        e a resistência da população africana e de
-                        seus descendentes no Brasil. Consideramos
-                        importante apresentar essa preservação para
-                        mostrar por que esse lugar precisa ser lembrado.
-                    </p>
+                            <p>
+                                Em 2017, o Cais do Valongo foi reconhecido
+                                como Patrimônio Mundial pela UNESCO e passou
+                                a ser considerado um importante lugar de
+                                memória e consciência histórica.
+                            </p>
 
+                            <p>
+                                Atualmente, integra o Circuito da Herança Africana
+                                e preserva vestígios materiais que ajudam a
+                                compreender a história, a cultura, a memória
+                                e a resistência da população africana e de
+                                seus descendentes no Brasil. Consideramos
+                                importante apresentar essa preservação para
+                                mostrar por que esse lugar precisa ser lembrado.
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Parte lateral com algumas informações importantes -->
-        <aside>
-            <h2>Alguns Números do Valongo</h2>
+        <!-- Destaque final de fechamento narrativo -->
+        <aside class="destaque-numeros">
+            <div class="destaque-numeros__interno">
+                <h2>Alguns Números do Valongo</h2>
 
-            <p>
-                Em 1817, existiam pelo menos vinte grandes
-                estabelecimentos utilizados para a venda
-                de africanos escravizados.
-            </p>
+                <div class="destaque-numeros__grade">
+                    <p>
+                        Em 1817, existiam pelo menos vinte grandes
+                        estabelecimentos utilizados para a venda
+                        de africanos escravizados.
+                    </p>
 
-            <p>
-                Cerca de nove anos depois, o número chegou
-                a cinquenta salas, onde aproximadamente
-                duas mil pessoas ficavam em exposição.
-            </p>
+                    <p>
+                        Cerca de nove anos depois, o número chegou
+                        a cinquenta salas, onde aproximadamente
+                        duas mil pessoas ficavam em exposição.
+                    </p>
 
-            <p>
-                Escolhemos destacar esses números porque
-                eles mostram a dimensão que o comércio de
-                pessoas escravizadas alcançou naquela região
-                do Rio de Janeiro.
-            </p>
+                    <p>
+                        Escolhemos destacar esses números porque
+                        eles mostram a dimensão que o comércio de
+                        pessoas escravizadas alcançou naquela região
+                        do Rio de Janeiro.
+                    </p>
+                </div>
+            </div>
         </aside>
 
     </main>
 
     <!-- Rodapé com o nome do site e as informações do trabalho -->
-    <footer>
-        <p class="rodape">O Porto do Rio de Janeiro</p>
+    <footer class="rodape-site">
+        <div class="rodape-site__interno">
+            <p class="rodape rodape--titulo">O Porto do Rio de Janeiro</p>
 
-        <p class="rodape">1º ano de Informática – IFSP Campus Guarulhos</p>
+            <p class="rodape">1º ano de Informática – IFSP Campus Guarulhos</p>
 
-        <p class="rodape">
-            Integrantes: Yasmin Emillyn dos Santos,
-            Mariah Eduarda Machado de Souza e Sibele Ferreira Marques.
-        </p>
+            <p class="rodape">
+                Integrantes: Yasmin Emillyn dos Santos,
+                Mariah Eduarda Machado de Souza e Sibele Ferreira Marques.
+            </p>
 
-        <p class="rodape">© 2026 - Todos os direitos reservados.</p>
+            <p class="rodape rodape--copyright">© 2026 - Todos os direitos reservados.</p>
+        </div>
     </footer>
 
+    <script src="js/main.js" defer></script>
 </body>
 
 </html>
-
-<!-- o html ta certo nas linhas pq formatei o documento igual vc marcia so aperta o mousse o botão diteito e formata que ele fica certinho-->
