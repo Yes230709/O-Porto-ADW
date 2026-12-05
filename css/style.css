@@ -37,9 +37,9 @@ header h1 {
 /* Barra de navegação que fica por cima do vídeo */
 .barra-navegacao {
     position: fixed;
-    top: 0;
-    right: 0;
-    width: 100%;
+    top: 10px;
+    right: 10px;
+    width: 10px;
     z-index: 1000;
 }
 
