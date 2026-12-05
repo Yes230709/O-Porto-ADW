@@ -36,11 +36,11 @@ header h1 {
 
 /* Barra de navegação que fica por cima do vídeo */
 .barra-navegacao {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    padding: 10px;
-    z-index: 2;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1000;
 }
 
 /* Organiza os links da navegaçãoo */
