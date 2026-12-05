@@ -1,15 +1,19 @@
-/*Isso ajuda a impedir que padding e bordas aumentem inesperadamente a largura dos elementos.*/
+
+/* Isso ajuda a impedir que padding e bordas aumentem inesperadamente a largura dos elementos. */
 * {
     box-sizing: border-box;
 }
-/* Fundo do site todo */
+
+/* FUNDO DO SITE */
+
 body {
     font-family: Arial, sans-serif;
     background-color: #F8F5EF;
     margin: 0;
 }
 
-/* Cabeçalho onde fica o título e o subtítulo */
+/* CABEÇALHO E TÍTULOS */
+
 header {
     text-align: center;
     color: #F8F5EF;
@@ -34,6 +38,8 @@ header h1 {
     font-family: Arial, sans-serif;
 }
 
+/* MENU DE NAVEGAÇÃO */
+
 .barra-navegacao {
     position: fixed;
     top: 10px;
@@ -53,32 +59,36 @@ header h1 {
     flex-wrap: wrap;
     justify-content: flex-end;
 }
+
 /* Aparência dos links */
 .barra-navegacao a {
     text-decoration: none;
-   color: #E9E0D0;
+    color: #E9E0D0;
     font-size: 15px;
     font-weight: bold;
     display: inline-block;
     position: relative;
 
     /* Deixa a mudança mais suave quando passo o mouse */
-    /* Fonte: MDN Web Docs - transition
-https://developer.mozilla.org/pt-BR/docs/Web/CSS/Reference/Properties/transition
 
-O transition deixa as mudanças mais suaves.
-O color controla a mudança da cor e o transform
-controla os movimentos do elemento.
-O 0.3s indica que cada mudança demora 0,3 segundos.
-O ease deixa o movimento mais suave.
-*/
+    /* Fonte: MDN Web Docs - transition
+    https://developer.mozilla.org/pt-BR/docs/Web/CSS/Reference/Properties/transition
+
+    O transition deixa as mudanças mais suaves.
+    O color controla a mudança da cor e o transform
+    controla os movimentos do elemento.
+    O 0.3s indica que cada mudança demora 0,3 segundos.
+    O ease deixa o movimento mais suave.
+    */
     transition: color 0.3s ease, transform 0.3s ease;
 }
 
-/* Parte inicial com o vídeo */
+/* PARTE INICIAL COM O VÍDEO */
+
 .inicio {
     width: 100%;
-    /*significa que a abertura do vídeo vai manter a mesma proporção do arquivo original*/
+
+    /* Significa que a abertura do vídeo vai manter a mesma proporção do arquivo original */
     aspect-ratio: 1920 / 700;
     position: relative;
     overflow: hidden;
@@ -93,7 +103,8 @@ O ease deixa o movimento mais suave.
     display: block;
 }
 
-/* Espaço da parte principal */
+/* CONTEÚDO PRINCIPAL */
+
 main {
     padding: 20px;
     background-color: #F8F5EF;
@@ -108,7 +119,6 @@ section {
 }
 
 /* Títulos das partes */
-/* Muda a aparência dos títulos h2 que ficam dentro das seções */
 section h2 {
     font-size: 26px;
     color: #263D50;
@@ -148,9 +158,11 @@ section h3 {
     width: 55%;
     min-width: 0;
 }
+
 figure {
     margin: 0;
 }
+
 /* Ajusta as imagens */
 figure img {
     width: 100%;
@@ -189,7 +201,8 @@ article {
     font-weight: bold;
 }
 
-/* Parte lateral com algumas informações */
+/* PARTE LATERAL */
+
 aside {
     margin-bottom: 30px;
     padding: 20px;
@@ -209,8 +222,10 @@ aside p {
     color: #F8F5EF;
 }
 
-/* Cartão que fica em volta das imagens 
-eu nao gosto de fazer cads mas pelo menos ta bom  */
+/* CARTÕES DAS IMAGENS */
+
+/* Cartão que fica em volta das imagens
+eu nao gosto de fazer cards mas pelo menos ta bom */
 .card {
     padding: 8px;
     overflow: hidden;
@@ -222,7 +237,8 @@ eu nao gosto de fazer cads mas pelo menos ta bom  */
     transition: box-shadow 0.4s ease, border 0.4s ease;
 }
 
-/* Rodapé do site */
+/* RODAPÉ DO SITE */
+
 footer {
     text-align: center;
     padding: 15px;
@@ -238,7 +254,8 @@ footer {
 }
 
 
-/* ANIMAÇÕES DO SITE ACHA PESQUISA QUE EU FUI ATRAS PRA ENTENDER */
+/* ANIMAÇÕES E EFEITOS DO SITE
+   Pesquisei sobre esses recursos na documentação da MDN Web Docs. */
 
 /* Faz as seções aparecerem suavemente */
 main section {
@@ -289,6 +306,7 @@ main section {
 
 /* Aumenta um pouco a imagem quando passo o mouse */
 .card img:hover {
+
     /* Aumenta a imagem em 5% */
     transform: scale(1.05);
 
@@ -306,6 +324,7 @@ main section {
 
 /* Cria uma linha embaixo dos títulos */
 main section h2::after {
+
     /* Cria um elemento vazio para formar a linha */
     content: "";
 
@@ -367,68 +386,6 @@ figure:hover figcaption {
 }
 
 
-/* Ajustes para telas menores, como celulares */
-@media (max-width: 1023px) {
-    /* Coloca a imagem e o texto um embaixo do outro */
-    .conteudo-secao,
-    .conteudo-secao.inverter {
-        flex-direction: column;
-    }
-
-    /* A imagem ocupa o espaço todo */
-    .imagem-secao {
-        max-width: 100%;
-    }
-
-    /* O texto ocupa o espaço todo */
-    .texto-secao {
-        width: 100%;
-    }
-
-    /* Diminui o título para celular */
-    header h1 {
-        font-size: 25px;
-    }
-
-    /* Diminui o espaço da página */
-    main {
-        padding: 10px;
-    }
-
-    /* Diminui o espaço das seções */
-    section {
-        padding: 15px;
-    }
-
-    /* Diminui o espaço entre os links */
-    .barra-navegacao ul {
-        gap: 12px;
-    }
-
-    /* Diminui a altura da abertura */
-    .inicio {
-        height: 350px;
-    }
-}
-
-
-/* Respeita quem prefere utilizar menos animações no site */
-@media (prefers-reduced-motion: reduce) {
-
-    main section,
-    .card img,
-    .barra-navegacao a,
-    main section h2::after,
-    aside,
-    header h1,
-    .inicio video {
-        /* Retira os movimentos e as mudanças animadas */
-        transition: none;
-        animation: none;
-    }
-}
-
-
 /* LINHA DO TEMPO INTEGRADA ÀS SEÇÕES */
 
 /* Serve como referência para posicionar a linha do tempo */
@@ -439,6 +396,7 @@ figure:hover figcaption {
 
 /* Linha clarinha que acompanha o conteúdo da página */
 .percurso-historico::before {
+
     /* Cria a linha sem precisar colocar outro elemento no HTML */
     content: "";
 
@@ -469,6 +427,7 @@ figure:hover figcaption {
 
 /* Parte vinho que vai preenchendo a linha conforme a página é rolada */
 .percurso-historico::after {
+
     /* Cria a parte vinho da linha */
     content: "";
 
@@ -514,6 +473,7 @@ figure:hover figcaption {
 
 /* Cada seção vira um ponto de passagem da linha do tempo */
 .percurso-historico>section {
+
     /* Permite posicionar a bolinha em relação à seção */
     position: relative;
 
@@ -523,6 +483,7 @@ figure:hover figcaption {
 
 /* Bolinha que marca o começo de cada seção */
 .percurso-historico>section::before {
+
     /* Cria a bolinha sem precisar mexer no HTML */
     content: "";
 
@@ -550,9 +511,6 @@ figure:hover figcaption {
     /* Deixa a bolinha redonda */
     border-radius: 50%;
 
-    /* Faz a largura e a altura considerarem a borda */
-    box-sizing: border-box;
-
     /* Deixa a bolinha na frente das linhas */
     z-index: 2;
 }
@@ -562,77 +520,75 @@ figure:hover figcaption {
 
     /* No começo não aparece nenhum preenchimento */
     from {
+
         /* scaleY(0) deixa a linha sem altura visível */
         transform: scaleY(0);
     }
 
     /* No final a linha fica completamente preenchida */
     to {
+
         /* scaleY(1) mostra a altura completa da linha */
         transform: scaleY(1);
     }
 }
 
 
-/* Ajusta a posição da linha e dos marcadores em telas pequenas */
-@media (max-width: 768px) {
+/* AJUSTES PARA TABLETS E TELAS MENORES */
 
-    /* Aproxima as duas linhas da esquerda */
-    .percurso-historico::before,
-    .percurso-historico::after {
-        left: 0;
-    }
+@media (max-width: 1023px) {
 
-    /* Ajusta a posição das bolinhas no celular */
-    .percurso-historico>section::before {
-        left: -19px;
-    }
-}
-
-
-/* Verifica se o navegador entende a animação pela rolagem */
-@supports not (animation-timeline: scroll(root block)) {
-
-    /* Se o navegador não aceitar esse recurso, esconde somente a linha animada */
-    .percurso-historico::after {
-        display: none;
-    }
-}
-
-
-/* Mantém a leitura confortável para quem prefere menos movimento */
-@media (prefers-reduced-motion: reduce) {
-
-    .percurso-historico::after {
-        /* Para a animação da linha */
-        animation: none;
-
-        /* Deixa a linha vinho completamente preenchida */
-        transform: scaleY(1);
-    }
-}
-/* Ajustes para celulares */
-@media (max-width: 767px) {
-
-    /* Coloca imagem e texto um embaixo do outro */
+    /* Coloca a imagem e o texto um embaixo do outro */
     .conteudo-secao,
     .conteudo-secao.inverter {
         flex-direction: column;
     }
 
-    /* Imagens ocupam toda a largura */
-    .imagem-secao,
+    /* A imagem ocupa o espaço todo */
+    .imagem-secao {
+        max-width: 100%;
+    }
+
+    /* O texto ocupa o espaço todo */
     .texto-secao {
         width: 100%;
     }
 
-    /* Diminui os espaços */
+    /* Diminui o título para telas menores */
+    header h1 {
+        font-size: 25px;
+    }
+
+    /* Diminui o espaço da página */
     main {
         padding: 10px;
     }
 
+    /* Diminui o espaço das seções */
     section {
         padding: 15px;
+    }
+
+    /* Diminui o espaço entre os links */
+    .barra-navegacao ul {
+        gap: 12px;
+    }
+
+    /* Diminui a altura da abertura */
+    .inicio {
+        height: 350px;
+    }
+}
+
+
+/* AJUSTES PARA CELULARES */
+
+@media (max-width: 767px) {
+
+    /* Imagens e textos ocupam toda a largura */
+    .imagem-secao,
+    .texto-secao {
+        width: 100%;
     }
 
     /* Ajusta os títulos */
@@ -668,137 +624,58 @@ figure:hover figcaption {
 }
 
 
+/* Ajusta a posição da linha e dos marcadores em telas pequenas */
+@media (max-width: 768px) {
 
-/*
-  * ANIMAÇÕES E EFEITOS DO SITE
-  * Pesquisei sobre esses recursos na documentação da MDN Web Docs.
-  */
+    /* Aproxima as duas linhas da esquerda */
+    .percurso-historico::before,
+    .percurso-historico::after {
+        left: 0;
+    }
 
-/* EFEITO DE APARECER NAS SEÇÕES */
-
-/* Essa animação faz as seções aparecerem aos poucos quando a página carrega.
-    O texto começa um pouco mais para baixo e transparente, depois vai para
-    sua posição normal, ficando visível. */
-
-/* Fonte: https://developer.mozilla.org/pt-BR/docs/Web/CSS/Guides/Animations/Using */
-
-
-/* APROXIMAÇÃO DO VÍDEO */
-
-/* Essa animação faz o vídeo aumentar um pouco e depois voltar ao tamanho
-    normal. Usei para deixar o início do site mais interessante.
-    O efeito acontece continuamente, alternando entre aumentar e diminuir. */
-
-/* Fonte: https://developer.mozilla.org/pt-BR/docs/Web/CSS/Guides/Animations/Using */
-
-
-/* TRANSIÇÃO DAS IMAGENS DOS CARDS */
-
-/* Essa transição faz a imagem aumentar um pouco quando passo o mouse por
-    cima dela. Também muda um pouco a transparência, deixando o efeito mais
-    suave em vez de acontecer de uma vez. */
-
-/* Fontes:
-    https://developer.mozilla.org/pt-BR/docs/Web/CSS/Guides/Transitions/Using
-    https://developer.mozilla.org/pt-BR/docs/Web/CSS/Reference/Properties/transform
-    https://developer.mozilla.org/pt-BR/docs/Web/CSS/Reference/Properties/opacity
- */
-
-
-
-/* LINHA ABAIXO DOS TÍTULOS */
-
-/* Essa parte cria uma linha embaixo dos títulos usando ::after.
-    A linha começa com largura zero e aumenta quando passo o mouse no título.
-    Fiz isso para dar um destaque aos títulos das seções. */
-
-/* Fontes:
-    https://developer.mozilla.org/pt-BR/docs/Web/CSS/Reference/Selectors/Pseudo-elements
-    https://developer.mozilla.org/pt-BR/docs/Web/CSS/Guides/Transitions/Using
- */
-
-
-/* EFEITO NOS CARDS */
-
-/* Quando passo o mouse em cima de um card, a borda muda para a cor vinho
-    e aparece uma sombra. A transição deixa a mudança mais suave. */
-
-/* Fonte: https://developer.mozilla.org/pt-BR/docs/Web/CSS/Guides/Transitions/Using */
-
-
-/*  EFEITO NOS PARÁGRAFOS */
-
-/* Quando o mouse passa por cima do parágrafo, aparece uma cor de fundo
-    clarinha e uma borda na lateral. A transição faz essas mudanças acontecerem
-    de forma mais suave. */
-
-/* Fonte: https://developer.mozilla.org/pt-BR/docs/Web/CSS/Guides/Transitions/Using */
-
-
-/*  EFEITO NAS LEGENDAS DAS IMAGENS */
-
-/* Quando passo o mouse em cima da imagem, a legenda sobe um pouquinho
-    e muda para a cor vinho. Usei esse efeito para destacar a legenda. */
-
-/* Fontes:
-    https://developer.mozilla.org/pt-BR/docs/Web/CSS/Guides/Transitions/Using
-    https://developer.mozilla.org/pt-BR/docs/Web/CSS/Reference/Properties/transform
- */
-
-
-/* EFEITO NOS LINKS DOS TEXTOS */
-
-/* Quando passo o mouse em cima dos links que ficam nos textos, eles ficam
-    sublinhados e mudam para a cor vinho. */
-
-/* Fonte: https://developer.mozilla.org/pt-BR/docs/Web/CSS/Reference/Selectors/Pseudo-classes */
-
-
-/*  LINHA DO TEMPO */
-
-/* Essa parte cria a linha clara que fica atrás dos marcadores da linha
-    do tempo. Ela serve como caminho para mostrar a sequência dos acontecimentos. */
-
-/* Fonte: https://developer.mozilla.org/pt-BR/docs/Web/CSS/Reference/Properties/position */
-
-
-/*  PREENCHIMENTO DA LINHA DO TEMPO */
-
-/* Essa animação faz a linha vinho crescer de cima para baixo conforme
-    a pessoa rola a página. Usei a rolagem como referência para controlar
-    o preenchimento da linha. */
-
-/* Fontes:
-    https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines
-    https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-timeline
-    https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-range
- */
-
-
-/*  ANIMAÇÃO DO PREENCHIMENTO */
-
-/* Aqui ficam os pontos inicial e final da animação da linha do tempo.
-    No começo, a linha não aparece preenchida. No final, ela fica totalmente
-    preenchida. */
-
-/* Fonte: https://developer.mozilla.org/pt-BR/docs/Web/CSS/Guides/Animations/Using */
+    /* Ajusta a posição das bolinhas no celular */
+    .percurso-historico>section::before {
+        left: -19px;
+    }
+}
 
 
 /* COMPATIBILIDADE COM NAVEGADORES */
 
-/* Essa parte verifica se o navegador aceita a animação ligada à rolagem.
-    Se não aceitar, a linha animada é escondida para não atrapalhar a
-    visualização da linha do tempo. */
+/* Verifica se o navegador entende a animação pela rolagem */
+@supports not (animation-timeline: scroll(root block)) {
 
-/* Fonte: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@supports */
+    /* Se o navegador não aceitar esse recurso, esconde somente a linha animada */
+    .percurso-historico::after {
+        display: none;
+    }
+}
 
 
-/*  ACESSIBILIDADE: REDUÇÃO DE MOVIMENTO */
+/* ACESSIBILIDADE: REDUÇÃO DE MOVIMENTO */
 
-/* Essa configuração respeita quem prefere menos movimentos na tela.
-    Quando o dispositivo está configurado para reduzir animações, alguns
-    efeitos do site são desativados para deixar a navegação mais confortável. */
+/* Respeita quem prefere utilizar menos animações no site */
+@media (prefers-reduced-motion: reduce) {
 
-/* Fonte: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion */
+    main section,
+    .card img,
+    .barra-navegacao a,
+    main section h2::after,
+    aside,
+    header h1,
+    .inicio video {
 
+        /* Retira os movimentos e as mudanças animadas */
+        transition: none;
+        animation: none;
+    }
+
+    /* Para a animação da linha do tempo */
+    .percurso-historico::after {
+        animation: none;
+
+        /* Deixa a linha vinho completamente preenchida */
+        transform: scaleY(1);
+    }
+}
 
