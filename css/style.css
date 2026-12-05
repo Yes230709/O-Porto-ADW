@@ -78,9 +78,10 @@ O ease deixa o movimento mais suave.
 
 /* Parte inicial com o vídeo */
 .inicio {
-    height: 500px;
-    position: relative;
     width: 100%;
+    /*significa que a abertura do vídeo vai manter a mesma proporção do arquivo original*/
+    aspect-ratio: 1920 / 700;
+    position: relative;
     overflow: hidden;
     background-color: #263D50;
 }
