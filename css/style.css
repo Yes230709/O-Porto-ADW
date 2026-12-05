@@ -78,10 +78,9 @@ O ease deixa o movimento mais suave.
 
 /* Parte inicial com o vídeo */
 .inicio {
-    height: 450px;
+    height: 500px;
     position: relative;
     width: 100%;
-    /* Esconde as partes do vídeo que ultrapassam o tamanho da abertura */
     overflow: hidden;
     background-color: #263D50;
 }
@@ -91,9 +90,7 @@ O ease deixa o movimento mais suave.
     width: 100%;
     height: 100%;
     object-fit: cover;
-
-    /* O vídeo aumenta e diminui um pouco para criar o efeito de aproximação */
-    animation: aproximar 12s ease-in-out infinite alternate;
+    display: block;
 }
 
 /* Espaço da parte principal */
