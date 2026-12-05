@@ -63,7 +63,7 @@ header h1 {
 /* Aparência dos links */
 .barra-navegacao a {
     text-decoration: none;
-    color: #E9E0D0;
+    color: #172F40;
     font-size: 15px;
     font-weight: bold;
     display: inline-block;
@@ -316,7 +316,7 @@ main section {
 
 /* Muda a cor e levanta o link quando passo o mouse */
 .barra-navegacao a:hover {
-    color: #A65D4B;
+    color: #123B50;
 
     /* Move o link 3 pixels para cima */
     transform: translateY(-3px);
