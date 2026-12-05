@@ -34,16 +34,16 @@ header h1 {
     font-family: Arial, sans-serif;
 }
 
-/* Barra de navegação que fica por cima do vídeo */
 .barra-navegacao {
     position: fixed;
     top: 10px;
     right: 10px;
-    width: 10px;
+    left: 10px;
     z-index: 1000;
+    padding: 10px;
 }
 
-/* Organiza os links da navegaçãoo */
+/* Organiza os links do menu */
 .barra-navegacao ul {
     display: flex;
     list-style: none;
@@ -51,9 +51,8 @@ header h1 {
     margin: 0;
     padding: 10px;
     flex-wrap: wrap;
-    justify-content: flex-start;
+    justify-content: flex-end;
 }
-
 /* Aparência dos links */
 .barra-navegacao a {
     text-decoration: none;
