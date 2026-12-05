@@ -677,3 +677,11 @@ figure:hover figcaption {
         /* Deixa a linha vinho completamente preenchida */
         transform: scaleY(1);
     }
+
+/* Ajusta o vídeo do Valongo */
+.card video {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+}
